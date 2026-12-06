@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عيش صحي: دليل بسيط لنمط حياة صحي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700&family=Noto+Naskh+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-alt:#EAF4F3; --ink:#142B2E; --muted:#44595C;
+  --brand:#0E5560; --line:#C5DCDB; --deep:#0A3A41; --on-deep:#E8F3F3; --soft-deep:#B7D4D5; --accent:#F2B84B;
+  --head:"Noto Kufi Arabic","Tahoma",sans-serif;
+  --body:"Noto Naskh Arabic","Traditional Arabic","Tahoma",serif;
+  box-sizing:border-box; color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C1A1C; --bg-alt:#112427; --ink:#E3F0EF; --muted:#9FB8B8;
+    --brand:#6CC4CC; --line:#234043; --deep:#071F22; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1A1C; --bg-alt:#112427; --ink:#E3F0EF; --muted:#9FB8B8;
+  --brand:#6CC4CC; --line:#234043; --deep:#071F22; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--deep);scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);
+  font-size:1.25rem;line-height:2;text-align:start}
+.wrap{width:min(100% - 2.5rem,1080px);margin-inline:auto}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+
+/* Headings: one style per level, used everywhere */
+h1{font-family:var(--head);font-weight:700;font-size:clamp(2.2rem,6vw,3.9rem);line-height:1.35;margin:0 0 1.25rem;color:#fff;max-width:14ch}
+h2{font-family:var(--head);font-weight:700;font-size:1.9rem;line-height:1.5;margin:0 0 1rem;color:var(--brand)}
+h2::after{content:"";display:block;width:3rem;height:4px;margin-top:.5rem;background:var(--accent);border-radius:2px}
+h3{font-family:var(--head);font-weight:500;font-size:1.15rem;line-height:1.6;margin:0 0 .25rem;color:var(--ink)}
+p{margin:0;max-width:56ch;color:var(--muted)}
+.lead{font-size:1.3rem;color:var(--ink)}
+
+/* Hero */
+.hero{background:var(--deep);color:var(--on-deep)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 2rem;padding-block:1.25rem}
+.brand{font-family:var(--head);font-weight:700;font-size:1.3rem;color:#fff;text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin:0;padding:0;list-style:none}
+nav a{font-family:var(--head);font-size:.95rem;color:var(--soft-deep);text-decoration:none;padding-block:.25rem;border-bottom:2px solid transparent}
+nav a:hover{color:#fff;border-color:var(--accent)}
+.hero-body{padding-block:clamp(3rem,9vw,6rem) clamp(2.5rem,6vw,4rem)}
+.hero .lead{color:var(--soft-deep);max-width:44ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin:0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.22)}
+.facts li{padding:1.25rem 0 1.5rem;padding-inline-end:1.5rem}
+.facts strong{display:block;font-family:var(--head);font-weight:700;font-size:1.6rem;line-height:1.5;color:var(--accent)}
+.facts span{font-size:1.05rem;line-height:1.7;color:var(--soft-deep)}
+
+/* Sections: heading on one side, topics on the other */
+.block{padding-block:clamp(3rem,7vw,5.5rem);background:var(--bg)}
+.block.alt{background:var(--bg-alt)}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,5rem);align-items:start}
+.topic{padding-block:1.25rem;border-bottom:1px solid var(--line)}
+.topic:first-child{padding-top:0}
+.topic:last-child{border-bottom:0;padding-bottom:0}
+
+footer{background:var(--deep);padding-block:2rem;font-size:1.05rem}
+footer p{max-width:none;color:var(--soft-deep)}
+
+@media (max-width:760px){
+  .row{grid-template-columns:1fr;gap:1.5rem}
+  body{font-size:1.15rem}
+  h2{font-size:1.65rem}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="#top">عيش صحي</a>
+      <nav aria-label="أقسام الموقع">
+        <ul>
+          <li><a href="#nutrition">التغذية</a></li>
+          <li><a href="#activity">النشاط</a></li>
+          <li><a href="#sleep">النوم</a></li>
+          <li><a href="#mind">الصحة النفسية</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hero-body" id="top">
+      <h1>حياة صحية تبدأ بعادات صغيرة</h1>
+      <p class="lead">دليل مبسّط يشرح أربعة أركان لنمط حياة صحي: التغذية، والحركة، والنوم، والراحة النفسية.</p>
+    </div>
+    <ul class="facts">
+      <li><strong>400 غرام</strong><span>خضروات وفواكه يومياً</span></li>
+      <li><strong>30 دقيقة</strong><span>حركة معتدلة، خمس مرات أسبوعياً</span></li>
+      <li><strong>7 إلى 9 ساعات</strong><span>نوم للبالغين كل ليلة</span></li>
+      <li><strong>5 غرامات</strong><span>أقصى كمية ملح يومياً</span></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="block" id="nutrition">
+    <div class="wrap row">
+      <div>
+        <h2>التغذية المتوازنة</h2>
+        <p class="lead">الغذاء الصحي لا يعني الحرمان، بل التنويع والاعتدال في كل وجبة.</p>
+      </div>
+      <div>
+        <div class="topic"><h3>الخضروات والفواكه</h3>
+          <p>توصي منظمة الصحة العالمية بما لا يقل عن 400 غرام منها يومياً، أي نحو خمس حصص صغيرة.</p></div>
+        <div class="topic"><h3>الحبوب الكاملة والبروتين</h3>
+          <p>الشوفان والخبز الأسمر والعدس تمنح طاقة تدوم أطول، والبقوليات والسمك والدجاج تبني العضلات.</p></div>
+        <div class="topic"><h3>الملح والسكر</h3>
+          <p>يُنصح بأقل من 5 غرامات ملح يومياً، وبألا يتجاوز السكر الحر 10% من السعرات الحرارية.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="activity">
+    <div class="wrap row">
+      <div>
+        <h2>النشاط البدني</h2>
+        <p class="lead">الحركة المنتظمة تقوّي القلب والعظام وتحسّن المزاج.</p>
+      </div>
+      <div>
+        <div class="topic"><h3>الهدف الأسبوعي</h3>
+          <p>يحتاج البالغون إلى 150 دقيقة على الأقل من النشاط المعتدل أسبوعياً، مثل المشي السريع.</p></div>
+        <div class="topic"><h3>ابدأ بالقليل</h3>
+          <p>عشر دقائق من المشي بعد الوجبات تكفي للبداية، ثم زد المدة تدريجياً.</p></div>
+        <div class="topic"><h3>قلّل الجلوس الطويل</h3>
+          <p>قف وتحرّك لدقائق كل ساعة إذا كان عملك أو دراستك مكتبية.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="sleep">
+    <div class="wrap row">
+      <div>
+        <h2>النوم الجيد</h2>
+        <p class="lead">في النوم يرمّم الجسم نفسه، ويثبّت الدماغ ما تعلّمه خلال اليوم.</p>
+      </div>
+      <div>
+        <div class="topic"><h3>عدد الساعات</h3>
+          <p>يحتاج معظم البالغين من 7 إلى 9 ساعات في الليلة، والمراهقون يحتاجون أكثر من ذلك.</p></div>
+        <div class="topic"><h3>موعد ثابت</h3>
+          <p>النوم والاستيقاظ في وقتين متقاربين كل يوم يساعدان على ضبط الساعة البيولوجية.</p></div>
+        <div class="topic"><h3>بيئة هادئة</h3>
+          <p>اجعل الغرفة مظلمة وباردة نسبياً، وابتعد عن الشاشات قبل النوم بنحو ساعة.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="mind">
+    <div class="wrap row">
+      <div>
+        <h2>الصحة النفسية</h2>
+        <p class="lead">العناية بالعقل لا تقل أهمية عن العناية بالجسم.</p>
+      </div>
+      <div>
+        <div class="topic"><h3>تخفيف التوتر</h3>
+          <p>التنفس العميق والمشي والحديث مع شخص تثق به تخفف الضغط اليومي.</p></div>
+        <div class="topic"><h3>العلاقات الاجتماعية</h3>
+          <p>الوقت مع العائلة والأصدقاء يقلل الشعور بالوحدة ويحسّن الشعور بالرضا.</p></div>
+        <div class="topic"><h3>اطلب المساعدة</h3>
+          <p>إذا استمر القلق أو الحزن أسابيع وأثّر في حياتك، فتحدّث مع مختص.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><p>المعلومات في هذه الصفحة للتوعية فقط، ولا تغني عن استشارة الطبيب.</p></div>
+</footer>
+
+</body>
+</html>
